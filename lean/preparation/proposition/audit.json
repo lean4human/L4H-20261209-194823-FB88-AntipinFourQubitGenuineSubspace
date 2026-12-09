@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The values zero and one are excluded in each component. Both unequal and repeated interior values are allowed.",
+      "clause": "parameter-domain",
+      "conclusion": "The parameter hypothesis is the antecedent of the universal GES claim for the single subspace at that tuple.",
+      "definitions": "Parameter component i in Lean corresponds to the paper component i + 1. The real coordinates are used independently in the corresponding basis generators.",
+      "dependencies": "Fin 7 fixes the indexing of v35 and S. Their parameter type is the same real-valued function type as the outer binder.",
+      "hypotheses": "For every index the hypothesis conjoins the strict inequalities 0 < parameterValues i and parameterValues i < 1. This is exactly the componentwise open interval.",
+      "nonvacuity": "Choosing every parameter equal to one half satisfies both strict inequalities and is among the paper’s reported test cases.",
+      "quantifiers": "The outer universal quantifier ranges over functions from Fin 7 to the reals, corresponding to all ordered tuples of seven real parameters.",
+      "scope_and_credit": "The parameter domain is stated by Antipin immediately below (35g) and applies to the whole four-qubit family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extreme labels zero and three are valid ququart indices. Every output basis configuration uses exactly four labels in Fin 2.",
+      "clause": "coordinate-spaces",
+      "conclusion": "The two input label positions are kept distinct. The coordinate function identifies output positions zero through three with A₁, A₂, B₁, B₂.",
+      "definitions": "Ququart is the complex coordinate space on Fin 4 and Original is the product-basis coordinate space on two such index sets. State has one complex coefficient per four-bit configuration.",
+      "dependencies": "The coordinate function uses the ordered components of Config. Original and State are related to tensor spaces through inputCoordinates and outputCoordinates.",
+      "hypotheses": "Each local output Hilbert space has dimension two over the complex numbers. Both input parties have the displayed standard ququart bases.",
+      "nonvacuity": "Each of the four local coordinate spaces contains a nonzero standard basis vector. The product-basis labels include the all-zero configuration.",
+      "quantifiers": "A basis label of either input party ranges from zero to three. A coordinate at each output party takes either of the two qubit basis labels.",
+      "scope_and_credit": "The coordinate realization records the input and output party decomposition from Antipin’s four-qubit construction and Figure 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The table uses label zero as an ordinary basis index. The coefficients associated with both basis pairs remain present for every admissible parameter.",
+      "clause": "seven-generators",
+      "conclusion": "The ordered pairs of basis labels are (00,21), (12,33), (01,32), (30,22), (11,03), (10,23), and (20,31), in the order of (35a) through (35g).",
+      "definitions": "ket44 is the single unit coefficient at a tensor-basis pair. Each generator combines two such basis vectors with Real.sqrt of its real parameter and Real.sqrt of one minus that parameter.",
+      "dependencies": "The formula depends on the standard input tensor basis and the seven real coordinates. The target uses the same complex scalar action for both terms.",
+      "hypotheses": "Each generator uses the same parameter for both coefficients. Admissibility makes both radicands strictly positive, and the resulting real square roots are included in the complex field.",
+      "nonvacuity": "Within each row the two basis pairs are distinct and their coefficient squares add to one. The displayed seven vectors have disjoint supports.",
+      "quantifiers": "The seven rows of the manuscript correspond in order to all indices of Fin 7 in v35, with manuscript row i at Lean index i − 1.",
+      "scope_and_credit": "These are exactly Antipin’s seven generators in (35). Their transformed span is the subspace addressed by the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the third column Lean multiplies (1,1,−1,1) by one half. This equals the displayed third column with the common factor one sixth.",
+      "clause": "first-substitution",
+      "conclusion": "The four columns of six times the manuscript matrix are (5,−1,3,−1), (−1,5,3,−1), (3,3,−3,3), and (−1,−1,3,5), as specified by (39).",
+      "definitions": "columns39 lists the coefficients of each input basis image relative to ket22. substitution39 extends these four images by complex linearity.",
+      "dependencies": "ket22 supplies the four product-basis vectors, and the standard input basis determines the unique linear extension in substitution39.",
+      "hypotheses": "The domain is the first ququart and the codomain is the two-qubit tensor space for A₁ and A₂. The domains are independent of the parameter tuple.",
+      "nonvacuity": "The image of the first input basis vector already has a nonzero coefficient 5/6 at 00. The paper obtains the map from a unitary and a factorization.",
+      "quantifiers": "The four columns give the images of the input labels zero through three. Each column is expanded in the ordered output basis 00, 01, 10, 11.",
+      "scope_and_credit": "This factor map is Antipin’s substitution (39), which is used for the first subsystem throughout the whole four-qubit parameter family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For input label two, (40) sends the input directly to the ket 10. Lean uses ket22 1 0, which includes the zero entries in the other coordinates.",
+      "clause": "second-substitution",
+      "conclusion": "The four columns of three times the manuscript matrix are (−1,2,0,2), (2,−1,0,2), (0,0,3,0), and (2,2,0,−1), as specified by (40).",
+      "definitions": "columns40 specifies the four input basis images of the second map. substitution40 is their complex-linear extension from the standard ququart basis.",
+      "dependencies": "The second substitution uses the same definition of ket22 with the B coordinates. It is supplied as the second argument to TensorProduct.map.",
+      "hypotheses": "The domain is the second ququart and the codomain is the two-qubit space for B₁ and B₂. The basis order agrees with the first substitution.",
+      "nonvacuity": "The input at label two maps to a nonzero standard basis vector. Antipin’s unitary factorization also gives nonzero images for the other input labels.",
+      "quantifiers": "The second factor map assigns an output to each of its four input basis vectors in the same ordered output basis 00, 01, 10, 11.",
+      "scope_and_credit": "This is Antipin’s fixed substitution (40) for the second input subsystem, with its signs and units intact.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The span includes zero and all complex linear combinations. The later entanglement condition is restricted to its nonzero members.",
+      "clause": "factorwise-span",
+      "conclusion": "S is Submodule.span of the range of transformed. This is exactly the span of (U ⊗ T) applied to the seven vectors in the stated four-qubit space.",
+      "definitions": "inputCoordinates converts between the input tensor space and pair-indexed coefficients. TensorProduct.map applies the first and second substitutions in their original order, and outputCoordinates uses the four-party product basis.",
+      "dependencies": "The construction uses both substitution39 and substitution40, v35, and the product-basis reassociation from (A₁,A₂),(B₁,B₂) to the ordered four labels.",
+      "hypotheses": "Both linear maps and the tensor product bases are over the complex numbers. The same two substitutions act on every generator of the chosen tuple.",
+      "nonvacuity": "The generators have disjoint nonzero supports and the paper’s two substitutions are unitary basis transformations followed by factorizations. The span therefore has dimension seven.",
+      "quantifiers": "For each admissible tuple the construction applies a single tensor map to each of the seven generators, then takes their entire complex linear span.",
+      "scope_and_credit": "The paper’s method applies these substitutions to (35) in Section III.B.2. The target uses precisely that subspace for its entanglement test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula permits zero coefficients in the factors. Restriction of the chosen set in IsGES excludes both the empty and the all-party cuts.",
+      "clause": "product-across-a-cut",
+      "conclusion": "IsProductAcross holds exactly when there are side vectors whose tensor product is the given four-qubit vector in the split product basis.",
+      "definitions": "The two factors are complex coefficient functions on the bit assignments for parties inside the chosen subset and outside it. Their coordinatewise product is the coefficient formula for a simple tensor across the cut.",
+      "dependencies": "coordinate projects a four-bit configuration to its party labels. The two subtype domains give precisely the two sides of the bipartition.",
+      "hypotheses": "The surrounding GES predicate supplies a nonempty proper subset and a nonzero state. A factorization of a nonzero state forces each factor to be nonzero.",
+      "nonvacuity": "Product states such as the single all-zero basis ket satisfy the product formula in the ambient space. Membership in the particular span is required separately.",
+      "quantifiers": "For a given cut and state, product decomposition is existential in the two factors and requires coefficient agreement at every configuration.",
+      "scope_and_credit": "Antipin’s pure-state biseparability criterion in (2) gives this product test. Extending from normalized kets to all nonzero vectors preserves the property by scaling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector and the two trivial subsets are excluded. Each cut is tested through both side orders, which express the same separability property.",
+      "clause": "genuine-entanglement-of-the-span",
+      "conclusion": "Every eligible vector is entangled across every eligible bipartition, which is the paper’s property of a genuinely multipartite entangled subspace.",
+      "definitions": "The GES predicate requires the negation of IsProductAcross at each admissible cut for each nonzero vector in the complex subspace.",
+      "dependencies": "The GES condition combines submodule membership, the nonzero test, the cut guards, and the product predicate of equation (2).",
+      "hypotheses": "The vector belongs to the span and is nonzero. The cut is a nonempty Finset of the four parties and differs from the universal Finset.",
+      "nonvacuity": "The four-party set has fourteen nonempty proper subsets representing seven unordered cuts. The constructed span has nonzero generators at admissible tuples.",
+      "quantifiers": "IsGES quantifies over every vector in the subspace and then over every nonempty proper subset of the four parties.",
+      "scope_and_credit": "The definition is Antipin’s pure-state GES condition. It tests the whole span and all bipartitions rather than only the displayed basis vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-half tuple is included, as are all other tuples in the open cube. A single admissible tuple with a nonzero product vector across one nontrivial cut suffices for a disproof.",
+      "clause": "universal-conjecture",
+      "conclusion": "The positive target asks whether all those subspaces are GESs. The pinned TrureTuring result proves the negation of that same universal claim.",
+      "definitions": "wishpool_target_prop applies IsGES to S at the same parameter tuple bound by the hypothesis, with S built from the paper’s three numbered constructions.",
+      "dependencies": "The proposition depends on the complex span construction and on the pure-state product test. The fixed refutation is credited separately and is external to the target.",
+      "hypotheses": "The only parameter hypothesis is the displayed componentwise open interval. There is no equality constraint between coordinates or restriction to a sampled tuple.",
+      "nonvacuity": "The paper reports the all-half choice and other concrete tests. Its conjecture extends those tests to the entire nonempty parameter cube.",
+      "quantifiers": "The sentence about any set of values is the universal quantifier over every tuple meeting all seven open-interval bounds.",
+      "scope_and_credit": "K. V. Antipin posed the conjecture in the 2021 arXiv version. TrureTuring’s pinned result supplies the full disproof. The later parameter classification remains a separate question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77cd0e8e5b912818cf4229a98ccac11d96140c048fdf7b73d29058f4adb37ee7",
+  "repository": "lean4human/L4H-20261209-194823-FB88-AntipinFourQubitGenuineSubspace",
+  "reviewer_operation": "site-review-DxUdP3_qeYc0-krvys6djdPKeMN0Kt9ZmYQK7shktg0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the entire conjecture in the last paragraph of Section III.B.2. The componentwise bounds immediately below (35g), each basis pair and square-root coefficient in (35a)–(35g), the images in (39) and (40), and the first/second factor order are all preserved. The complex span and the nonzero-vector and bipartition quantifiers follow the GES definition in Section II.A. The frozen target states the universal conjecture in the positive direction and retains Antipin’s attribution. The fixed later Lean result supplies its negation. The three-qutrit discussion and the later four-qubit parameter classification concern separate claims.",
+  "source_digest": "cd41681df39659aca37c0fcd8b5c7f4291ef8a0791e8affefd74192ed740bf33",
+  "target_id": "proposition"
+}
