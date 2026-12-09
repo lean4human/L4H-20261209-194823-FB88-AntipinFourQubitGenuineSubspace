@@ -24,6 +24,30 @@
           "value": "原文所得四量子比特子空间为七维，真正纠缠时达到维数上界。猜想询问整个七参数族是否均具有这一性质，关系到纠缠判别与混合态纠缠度量下界的构造。"
         }
       },
+      "review": {
+        "boundary_cases": "Lean excludes parameter endpoints, the zero vector in the entanglement test, and the empty or full party subset. Both equal and unequal interior coordinates are covered.",
+        "correspondence": {
+          "conclusion": "Every subspace in the family has no nonzero vector factoring across any nontrivial bipartition. That universal assertion is the proposition submitted for proof or disproof.",
+          "correspondence": "The checked README excerpts and frozen Lean fragments identify each defining operation and each quantifier, from the parameter bounds to coefficient factorization across the complementary party sets.",
+          "definitions": "The manuscript gives the seven pairs of support labels, the two ordered basis matrices, the four-party decomposition, the transformed complex span and the product test for each cut.",
+          "hypotheses": "Every parameter is real and strictly between zero and one. Test vectors lie in the complex span and are nonzero, and a cut selects a nonempty proper subset of parties.",
+          "reviewer": "site-review-DxUdP3_qeYc0-krvys6djdPKeMN0Kt9ZmYQK7shktg0",
+          "scope": "This reviews Antipin’s universal four-qubit conjecture in the specified arXiv version. The earlier numerical examples and the separate parameter classification have their own scopes.",
+          "source_statement": "Section III.B.2 of arXiv:2104.09664v1 asks whether equations (35), (39) and (40) yield a GES for every allowed seven-tuple. Section II.A provides the pure-state definition."
+        },
+        "dependencies": "The target imports Mathlib tensor products, standard bases, complex numbers, real square roots and matrix definitions. The pinned separate refutation is the cited proof source.",
+        "domains": "The parameter domain is the product of seven real open intervals. The generator and span scalars are complex, with four labeled qubit factors at the output.",
+        "evidence": {
+          "audit_sha256": "6c18cbf6df7a0ea66d0b553a251bedeb1e71b3e38abf85e99300ba419486c9a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77cd0e8e5b912818cf4229a98ccac11d96140c048fdf7b73d29058f4adb37ee7"
+        },
+        "nonvacuity": "All parameters can be chosen equal to one half. The seven disjoint-support generators are transformed by the paper’s isomorphisms, and the four parties have seven distinct unordered nontrivial cuts.",
+        "preparer": "site-publication-55b24296d1d7c72dab536d2a3d94c6292f00f15c",
+        "reviewer": "site-review-DxUdP3_qeYc0-krvys6djdPKeMN0Kt9ZmYQK7shktg0",
+        "source_sha256": "cd41681df39659aca37c0fcd8b5c7f4291ef8a0791e8affefd74192ed740bf33",
+        "target_digest": "a5591770125c2f3a6dabafa6ec683f8113329b9cda49103d8507ed9d76760175"
+      },
       "source": {
         "authors": [
           "K. V. Antipin"
@@ -34,7 +58,7 @@
         "revision": "55b24296d1d7c72dab536d2a3d94c6292f00f15c",
         "sha256": "cd41681df39659aca37c0fcd8b5c7f4291ef8a0791e8affefd74192ed740bf33"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a5591770125c2f3a6dabafa6ec683f8113329b9cda49103d8507ed9d76760175"
     }
   }
