@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each of the seven real parameters $\\lambda_i$ may be chosen arbitrarily in $(0,1)$. The ambient vector spaces and spans are over $\\mathbb C$. Genuine entanglement means absence of a product decomposition across every nontrivial bipartition for each nonzero vector.",
+      "id": "parameter-domain",
+      "lean_fragment": "noncomputable def wishpool_target_prop : Prop :=\n  ∀ parameterValues : Fin 7 → ℝ,\n    (∀ i, 0 < parameterValues i ∧ parameterValues i < 1) →\n    AntipinGES.IsGES (AntipinGES.S parameterValues)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda=(\\lambda_1,\\ldots,\\lambda_7)\\in(0,1)^7$. Write $e_0,e_1,e_2,e_3$ for the standard basis of $\\mathbb C^4$. In equation (35) of Antipin (2021), the seven vectors in $\\mathbb C^4\\otimes\\mathbb C^4$ are given by",
+      "id": "coordinate-spaces",
+      "lean_fragment": "abbrev AntipinGES.Bit := Fin 2\nabbrev AntipinGES.Party := Fin 4\n\nabbrev AntipinGES.Qubit := AntipinGES.Bit → ℂ\nabbrev AntipinGES.Ququart := Fin 4 → ℂ\nabbrev AntipinGES.TwoQubit := TensorProduct ℂ AntipinGES.Qubit AntipinGES.Qubit\n\nabbrev AntipinGES.Config := AntipinGES.Bit × AntipinGES.Bit × AntipinGES.Bit × AntipinGES.Bit\nabbrev AntipinGES.State := AntipinGES.Config → ℂ\nabbrev AntipinGES.Original := (Fin 4 × Fin 4) → ℂ\n\n-- AntipinGES.Party 0 = A₁; 1 = A₂; 2 = B₁; 3 = B₂.\nnoncomputable def AntipinGES.coordinate (q : AntipinGES.Config) : AntipinGES.Party → AntipinGES.Bit :=\n  ![q.1, q.2.1, q.2.2.1, q.2.2.2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nv_i=\\sqrt{\\lambda_i}\\,e_{a_i}\\otimes e_{b_i}\n+\\sqrt{1-\\lambda_i}\\,e_{c_i}\\otimes e_{d_i}\n$$\n\nwith the following indices.\n\n$$\n\\begin{array}{c|cccc}\ni&a_i&b_i&c_i&d_i\\\\ \\hline\n1&0&0&2&1\\\\\n2&1&2&3&3\\\\\n3&0&1&3&2\\\\\n4&3&0&2&2\\\\\n5&1&1&0&3\\\\\n6&1&0&2&3\\\\\n7&2&0&3&1\n\\end{array}\n$$",
+      "id": "seven-generators",
+      "lean_fragment": "noncomputable def AntipinGES.ket44 (a b : Fin 4) : AntipinGES.Original :=\n  Pi.single (a, b) 1\n\nnoncomputable def AntipinGES.ket22 (a b : AntipinGES.Bit) : AntipinGES.TwoQubit :=\n  TensorProduct.tmul ℂ\n    (Pi.single a 1 : AntipinGES.Qubit)\n    (Pi.single b 1 : AntipinGES.Qubit)\n\nnoncomputable def AntipinGES.v35 (parameterValues : Fin 7 → ℝ) : Fin 7 → AntipinGES.Original :=\n  ![\n    (Real.sqrt (parameterValues 0) : ℂ) • AntipinGES.ket44 0 0 +\n      (Real.sqrt (1 - parameterValues 0) : ℂ) • AntipinGES.ket44 2 1,\n\n    (Real.sqrt (parameterValues 1) : ℂ) • AntipinGES.ket44 1 2 +\n      (Real.sqrt (1 - parameterValues 1) : ℂ) • AntipinGES.ket44 3 3,\n\n    (Real.sqrt (parameterValues 2) : ℂ) • AntipinGES.ket44 0 1 +\n      (Real.sqrt (1 - parameterValues 2) : ℂ) • AntipinGES.ket44 3 2,\n\n    (Real.sqrt (parameterValues 3) : ℂ) • AntipinGES.ket44 3 0 +\n      (Real.sqrt (1 - parameterValues 3) : ℂ) • AntipinGES.ket44 2 2,\n\n    (Real.sqrt (parameterValues 4) : ℂ) • AntipinGES.ket44 1 1 +\n      (Real.sqrt (1 - parameterValues 4) : ℂ) • AntipinGES.ket44 0 3,\n\n    (Real.sqrt (parameterValues 5) : ℂ) • AntipinGES.ket44 1 0 +\n      (Real.sqrt (1 - parameterValues 5) : ℂ) • AntipinGES.ket44 2 3,\n\n    (Real.sqrt (parameterValues 6) : ℂ) • AntipinGES.ket44 2 0 +\n      (Real.sqrt (1 - parameterValues 6) : ℂ) • AntipinGES.ket44 3 1\n  ]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $U,T:\\mathbb C^4\\to\\mathbb C^2\\otimes\\mathbb C^2$ be the linear maps in equations (39) and (40), respectively. In the output basis ordered as $00,01,10,11$, their matrices are\n\n$$\nU=\\frac{1}{6}\\begin{pmatrix}\n5&-1&3&-1\\\\\n-1&5&3&-1\\\\\n3&3&-3&3\\\\\n-1&-1&3&5\n\\end{pmatrix},\\qquad",
+      "id": "first-substitution",
+      "lean_fragment": "noncomputable def AntipinGES.columns39 : Fin 4 → AntipinGES.TwoQubit :=\n  ![\n    (1 / 6 : ℂ) •\n      ((5 : ℂ) • AntipinGES.ket22 0 0 - AntipinGES.ket22 0 1 +\n        (3 : ℂ) • AntipinGES.ket22 1 0 - AntipinGES.ket22 1 1),\n\n    (1 / 6 : ℂ) •\n      (-AntipinGES.ket22 0 0 + (5 : ℂ) • AntipinGES.ket22 0 1 +\n        (3 : ℂ) • AntipinGES.ket22 1 0 - AntipinGES.ket22 1 1),\n\n    (1 / 2 : ℂ) •\n      (AntipinGES.ket22 0 0 + AntipinGES.ket22 0 1 -\n        AntipinGES.ket22 1 0 + AntipinGES.ket22 1 1),\n\n    (1 / 6 : ℂ) •\n      (-AntipinGES.ket22 0 0 - AntipinGES.ket22 0 1 +\n        (3 : ℂ) • AntipinGES.ket22 1 0 + (5 : ℂ) • AntipinGES.ket22 1 1)\n  ]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T=\\frac{1}{3}\\begin{pmatrix}\n-1&2&0&2\\\\\n2&-1&0&2\\\\\n0&0&3&0\\\\\n2&2&0&-1\n\\end{pmatrix}.",
+      "id": "second-substitution",
+      "lean_fragment": "noncomputable def AntipinGES.columns40 : Fin 4 → AntipinGES.TwoQubit :=\n  ![\n    (1 / 3 : ℂ) •\n      (-AntipinGES.ket22 0 0 + (2 : ℂ) • AntipinGES.ket22 0 1 +\n        (2 : ℂ) • AntipinGES.ket22 1 1),\n\n    (1 / 3 : ℂ) •\n      ((2 : ℂ) • AntipinGES.ket22 0 0 - AntipinGES.ket22 0 1 +\n        (2 : ℂ) • AntipinGES.ket22 1 1),\n\n    AntipinGES.ket22 1 0,\n\n    (1 / 3 : ℂ) •\n      ((2 : ℂ) • AntipinGES.ket22 0 0 + (2 : ℂ) • AntipinGES.ket22 0 1 -\n        AntipinGES.ket22 1 1)\n  ]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four parties are ordered as $A_1,A_2,B_1,B_2$. Define\n\n$$\nS_\\lambda=\\operatorname{span}_{\\mathbb C}\n\\{(U\\otimes T)v_i:1\\le i\\le7\\}\n\\subseteq(\\mathbb C^2)^{\\otimes4}.\n$$",
+      "id": "factorwise-span",
+      "lean_fragment": "noncomputable def AntipinGES.twoBasis :\n    Module.Basis (AntipinGES.Bit × AntipinGES.Bit) ℂ AntipinGES.TwoQubit :=\n  (Pi.basisFun ℂ AntipinGES.Bit).tensorProduct\n    (Pi.basisFun ℂ AntipinGES.Bit)\n\nnoncomputable def AntipinGES.inputCoordinates :\n    TensorProduct ℂ AntipinGES.Ququart AntipinGES.Ququart ≃ₗ[ℂ] AntipinGES.Original :=\n  ((Pi.basisFun ℂ (Fin 4)).tensorProduct\n    (Pi.basisFun ℂ (Fin 4))).equivFun\n\nnoncomputable def AntipinGES.outputCoordinates :\n    TensorProduct ℂ AntipinGES.TwoQubit AntipinGES.TwoQubit ≃ₗ[ℂ] AntipinGES.State :=\n  ((AntipinGES.twoBasis.tensorProduct AntipinGES.twoBasis).reindex\n    (Equiv.prodAssoc AntipinGES.Bit AntipinGES.Bit (AntipinGES.Bit × AntipinGES.Bit))).equivFun\n\nnoncomputable def AntipinGES.factorwise : AntipinGES.Original →ₗ[ℂ] AntipinGES.State :=\n  AntipinGES.outputCoordinates.toLinearMap.comp\n    ((TensorProduct.map AntipinGES.substitution39 AntipinGES.substitution40).comp\n      AntipinGES.inputCoordinates.symm.toLinearMap)\n\nnoncomputable def AntipinGES.transformed (parameterValues : Fin 7 → ℝ) (i : Fin 7) : AntipinGES.State :=\n  AntipinGES.factorwise (AntipinGES.v35 parameterValues i)\n\nnoncomputable def AntipinGES.S (parameterValues : Fin 7 → ℝ) : Submodule ℂ AntipinGES.State :=\n  Submodule.span ℂ (Set.range (AntipinGES.transformed parameterValues))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $S_\\lambda$ genuinely multipartite entangled for every $\\lambda\\in(0,1)^7$? Equivalently, for every such $\\lambda$, every nonzero vector $z\\in S_\\lambda$, and every nonempty proper subset $I$ of the four parties, the vector $z$ cannot be written as $x\\otimes y$ across the bipartition $I\\mid I^c$, with $x$ and $y$ in the respective tensor products of the local qubit spaces.",
+      "id": "product-across-a-cut",
+      "lean_fragment": "noncomputable def AntipinGES.IsProductAcross (s : Finset AntipinGES.Party) (z : AntipinGES.State) : Prop :=\n  ∃\n    (f : ({p : AntipinGES.Party // p ∈ s} → AntipinGES.Bit) → ℂ)\n    (g : ({p : AntipinGES.Party // p ∉ s} → AntipinGES.Bit) → ℂ),\n    ∀ q : AntipinGES.Config,\n      z q =\n        f (fun p => AntipinGES.coordinate q p.val) *\n        g (fun p => AntipinGES.coordinate q p.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each of the seven real parameters $\\lambda_i$ may be chosen arbitrarily in $(0,1)$. The ambient vector spaces and spans are over $\\mathbb C$. Genuine entanglement means absence of a product decomposition across every nontrivial bipartition for each nonzero vector.",
+      "id": "genuine-entanglement-of-the-span",
+      "lean_fragment": "noncomputable def AntipinGES.IsGES (W : Submodule ℂ AntipinGES.State) : Prop :=\n  ∀ z : AntipinGES.State,\n    z ∈ W →\n    z ≠ 0 →\n    ∀ s : Finset AntipinGES.Party,\n      s.Nonempty →\n      s ≠ Finset.univ →\n      ¬ AntipinGES.IsProductAcross s z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K. V. Antipin, Construction of genuinely multipartite entangled subspaces and the associated bounds on entanglement measures for mixed states, arXiv:2104.09664v1 (2021), DOI 10.1088/1751-8121/ac37e5. Section III.B.2, PDF p. 8, equations (35a)–(35g), (39), and (40), final paragraph before subsection III.B.3. “We can conjecture that eqs. (35) together with eqs. (39) and (40) determine a GES for any set of values of λ_i.” The parameter bounds are immediately below (35g).",
+      "id": "universal-conjecture",
+      "lean_fragment": "noncomputable def wishpool_target_prop : Prop :=\n  ∀ parameterValues : Fin 7 → ℝ,\n    (∀ i, 0 < parameterValues i ∧ parameterValues i < 1) →\n    AntipinGES.IsGES (AntipinGES.S parameterValues)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55b24296d1d7c72dab536d2a3d94c6292f00f15c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents the seven real parameters, seven complex generators and two tensor-factor maps directly. It states the universal GES conjecture for all tuples in the open parameter cube and all nontrivial bipartitions.",
+      "credit": "K. V. Antipin posed the conjecture in Section III.B.2 of arXiv:2104.09664v1 in 2021. The TrureTuring declaration at the cited revision refutes it by exhibiting an admissible tuple whose span contains a nonzero product vector across A₁A₂B₁ | B₂.",
+      "motivation": "The construction produces a seven-dimensional subspace of four qubits. When it is genuinely entangled, it attains the dimension bound and can be used in the paper’s lower bounds on mixed-state entanglement measures.",
+      "statement": "Let $\\lambda=(\\lambda_1,\\ldots,\\lambda_7)\\in(0,1)^7$. Write $e_0,e_1,e_2,e_3$ for the standard basis of $\\mathbb C^4$. In equation (35) of Antipin (2021), the seven vectors in $\\mathbb C^4\\otimes\\mathbb C^4$ are given by\n\n$$\nv_i=\\sqrt{\\lambda_i}\\,e_{a_i}\\otimes e_{b_i}\n+\\sqrt{1-\\lambda_i}\\,e_{c_i}\\otimes e_{d_i}\n$$\n\nwith the following indices.\n\n$$\n\\begin{array}{c|cccc}\ni&a_i&b_i&c_i&d_i\\\\ \\hline\n1&0&0&2&1\\\\\n2&1&2&3&3\\\\\n3&0&1&3&2\\\\\n4&3&0&2&2\\\\\n5&1&1&0&3\\\\\n6&1&0&2&3\\\\\n7&2&0&3&1\n\\end{array}\n$$\n\nLet $U,T:\\mathbb C^4\\to\\mathbb C^2\\otimes\\mathbb C^2$ be the linear maps in equations (39) and (40), respectively. In the output basis ordered as $00,01,10,11$, their matrices are\n\n$$\nU=\\frac{1}{6}\\begin{pmatrix}\n5&-1&3&-1\\\\\n-1&5&3&-1\\\\\n3&3&-3&3\\\\\n-1&-1&3&5\n\\end{pmatrix},\\qquad\nT=\\frac{1}{3}\\begin{pmatrix}\n-1&2&0&2\\\\\n2&-1&0&2\\\\\n0&0&3&0\\\\\n2&2&0&-1\n\\end{pmatrix}.\n$$\n\nThe four parties are ordered as $A_1,A_2,B_1,B_2$. Define\n\n$$\nS_\\lambda=\\operatorname{span}_{\\mathbb C}\n\\{(U\\otimes T)v_i:1\\le i\\le7\\}\n\\subseteq(\\mathbb C^2)^{\\otimes4}.\n$$\n\nIs $S_\\lambda$ genuinely multipartite entangled for every $\\lambda\\in(0,1)^7$? Equivalently, for every such $\\lambda$, every nonzero vector $z\\in S_\\lambda$, and every nonempty proper subset $I$ of the four parties, the vector $z$ cannot be written as $x\\otimes y$ across the bipartition $I\\mid I^c$, with $x$ and $y$ in the respective tensor products of the local qubit spaces.",
+      "title": "Antipin's conjecture on genuinely entangled four-qubit subspaces for all parameters"
+    },
+    "zh": {
+      "contribution": "Lean 固定七个实参数、七个复向量、分别作用于两个张量因子的映射以及所得复线性张成，陈述对每组允许参数、每个非零向量和每个非平凡二分的全称猜想。",
+      "credit": "K. V. Antipin 在 2021 年的 arXiv:2104.09664v1 第 III.B.2 节提出猜想。TrureTuring 的固定声明给出允许的参数组，其张成中有非零向量可在 A₁A₂B₁ 与 B₂ 之间作张量积分解，从而否证全称猜想。",
+      "motivation": "论文构造得到四量子比特系统中的七维子空间。这样的子空间若真正多体纠缠，即达到维数上界，可用于论文中的混合态纠缠度量下界。",
+      "statement": "取 $\\lambda=(\\lambda_1,\\ldots,\\lambda_7)\\in(0,1)^7$，记 $e_0,e_1,e_2,e_3$ 为 $\\mathbb C^4$ 的标准基。Antipin（2021）式 (35) 中的七个 $\\mathbb C^4\\otimes\\mathbb C^4$ 中的向量为\n\n$$\nv_i=\\sqrt{\\lambda_i}\\,e_{a_i}\\otimes e_{b_i}\n+\\sqrt{1-\\lambda_i}\\,e_{c_i}\\otimes e_{d_i}\n$$\n\n其中各下标如下。\n\n$$\n\\begin{array}{c|cccc}\ni&a_i&b_i&c_i&d_i\\\\ \\hline\n1&0&0&2&1\\\\\n2&1&2&3&3\\\\\n3&0&1&3&2\\\\\n4&3&0&2&2\\\\\n5&1&1&0&3\\\\\n6&1&0&2&3\\\\\n7&2&0&3&1\n\\end{array}\n$$\n\n令 $U,T:\\mathbb C^4\\to\\mathbb C^2\\otimes\\mathbb C^2$ 分别为式 (39) 和 (40) 的线性映射。输出基按 $00,01,10,11$ 排列，其矩阵为\n\n$$\nU=\\frac{1}{6}\\begin{pmatrix}\n5&-1&3&-1\\\\\n-1&5&3&-1\\\\\n3&3&-3&3\\\\\n-1&-1&3&5\n\\end{pmatrix},\\qquad\nT=\\frac{1}{3}\\begin{pmatrix}\n-1&2&0&2\\\\\n2&-1&0&2\\\\\n0&0&3&0\\\\\n2&2&0&-1\n\\end{pmatrix}.\n$$\n\n四个子系统依次为 $A_1,A_2,B_1,B_2$。定义\n\n$$\nS_\\lambda=\\operatorname{span}_{\\mathbb C}\n\\{(U\\otimes T)v_i:1\\le i\\le7\\}\n\\subseteq(\\mathbb C^2)^{\\otimes4}.\n$$\n\n对每组 $\\lambda\\in(0,1)^7$，$S_\\lambda$ 是否都是真正多体纠缠子空间？等价地，是否对每组这样的 $\\lambda$、每个非零向量 $z\\in S_\\lambda$ 以及四个子系统的每个非空真子集 $I$，$z$ 均无法在二分 $I\\mid I^c$ 下写成 $x\\otimes y$，其中 $x,y$ 属于该二分两侧相应的局部量子比特空间的张量积？",
+      "title": "Antipin 关于四量子比特子空间对任意参数均真正纠缠的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-194823-FB88-AntipinFourQubitGenuineSubspace",
+  "review_scope": {
+    "boundary_cases": "Lean excludes parameter endpoints, the zero vector in the entanglement test, and the empty or full party subset. Both equal and unequal interior coordinates are covered.",
+    "correspondence": {
+      "conclusion": "Every subspace in the family has no nonzero vector factoring across any nontrivial bipartition. That universal assertion is the proposition submitted for proof or disproof.",
+      "correspondence": "The checked README excerpts and frozen Lean fragments identify each defining operation and each quantifier, from the parameter bounds to coefficient factorization across the complementary party sets.",
+      "definitions": "The manuscript gives the seven pairs of support labels, the two ordered basis matrices, the four-party decomposition, the transformed complex span and the product test for each cut.",
+      "hypotheses": "Every parameter is real and strictly between zero and one. Test vectors lie in the complex span and are nonzero, and a cut selects a nonempty proper subset of parties.",
+      "reviewer": "site-review-DxUdP3_qeYc0-krvys6djdPKeMN0Kt9ZmYQK7shktg0",
+      "scope": "This reviews Antipin’s universal four-qubit conjecture in the specified arXiv version. The earlier numerical examples and the separate parameter classification have their own scopes.",
+      "source_statement": "Section III.B.2 of arXiv:2104.09664v1 asks whether equations (35), (39) and (40) yield a GES for every allowed seven-tuple. Section II.A provides the pure-state definition."
+    },
+    "dependencies": "The target imports Mathlib tensor products, standard bases, complex numbers, real square roots and matrix definitions. The pinned separate refutation is the cited proof source.",
+    "domains": "The parameter domain is the product of seven real open intervals. The generator and span scalars are complex, with four labeled qubit factors at the output.",
+    "nonvacuity": "All parameters can be chosen equal to one half. The seven disjoint-support generators are transformed by the paper’s isomorphisms, and the four parties have seven distinct unordered nontrivial cuts.",
+    "preparer": "site-publication-55b24296d1d7c72dab536d2a3d94c6292f00f15c",
+    "reviewer": "site-review-DxUdP3_qeYc0-krvys6djdPKeMN0Kt9ZmYQK7shktg0",
+    "source_sha256": "cd41681df39659aca37c0fcd8b5c7f4291ef8a0791e8affefd74192ed740bf33",
+    "target_digest": "a5591770125c2f3a6dabafa6ec683f8113329b9cda49103d8507ed9d76760175"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. V. Antipin"
+    ],
+    "locator": "Section III.B.2, PDF p. 8, equations (35a)–(35g), (39), and (40), final paragraph before subsection III.B.3. “We can conjecture that eqs. (35) together with eqs. (39) and (40) determine a GES for any set of values of λ_i.” The parameter bounds are immediately below (35g).",
+    "path": "README.md",
+    "prior_credit": "K. V. Antipin posed the conjecture in arXiv:2104.09664v1 (2021). The TrureTuring team refutes the universal claim in the cited fixed Lean declaration, using an admissible parameter tuple and a nonzero vector in its span that factors across A₁A₂B₁ | B₂.",
+    "revision": "55b24296d1d7c72dab536d2a3d94c6292f00f15c",
+    "sha256": "cd41681df39659aca37c0fcd8b5c7f4291ef8a0791e8affefd74192ed740bf33"
+  },
+  "source_digest": "cd41681df39659aca37c0fcd8b5c7f4291ef8a0791e8affefd74192ed740bf33",
+  "sources": {
+    "README.md": {
+      "sha256": "cd41681df39659aca37c0fcd8b5c7f4291ef8a0791e8affefd74192ed740bf33"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.TensorProduct.Basis\nimport Mathlib.LinearAlgebra.StdBasis\nimport Mathlib.Data.Complex.Basic\nimport Mathlib.Analysis.Real.Sqrt\nimport Mathlib.LinearAlgebra.Matrix.Defs\n\nopen scoped BigOperators\n\nabbrev AntipinGES.Bit := Fin 2\nabbrev AntipinGES.Party := Fin 4\n\nabbrev AntipinGES.Qubit := AntipinGES.Bit → ℂ\nabbrev AntipinGES.Ququart := Fin 4 → ℂ\nabbrev AntipinGES.TwoQubit := TensorProduct ℂ AntipinGES.Qubit AntipinGES.Qubit\n\nabbrev AntipinGES.Config := AntipinGES.Bit × AntipinGES.Bit × AntipinGES.Bit × AntipinGES.Bit\nabbrev AntipinGES.State := AntipinGES.Config → ℂ\nabbrev AntipinGES.Original := (Fin 4 × Fin 4) → ℂ\n\n-- AntipinGES.Party 0 = A₁; 1 = A₂; 2 = B₁; 3 = B₂.\nnoncomputable def AntipinGES.coordinate (q : AntipinGES.Config) : AntipinGES.Party → AntipinGES.Bit :=\n  ![q.1, q.2.1, q.2.2.1, q.2.2.2]\n\nnoncomputable def AntipinGES.IsProductAcross (s : Finset AntipinGES.Party) (z : AntipinGES.State) : Prop :=\n  ∃\n    (f : ({p : AntipinGES.Party // p ∈ s} → AntipinGES.Bit) → ℂ)\n    (g : ({p : AntipinGES.Party // p ∉ s} → AntipinGES.Bit) → ℂ),\n    ∀ q : AntipinGES.Config,\n      z q =\n        f (fun p => AntipinGES.coordinate q p.val) *\n        g (fun p => AntipinGES.coordinate q p.val)\n\nnoncomputable def AntipinGES.IsGES (W : Submodule ℂ AntipinGES.State) : Prop :=\n  ∀ z : AntipinGES.State,\n    z ∈ W →\n    z ≠ 0 →\n    ∀ s : Finset AntipinGES.Party,\n      s.Nonempty →\n      s ≠ Finset.univ →\n      ¬ AntipinGES.IsProductAcross s z\n\nnoncomputable def AntipinGES.ket44 (a b : Fin 4) : AntipinGES.Original :=\n  Pi.single (a, b) 1\n\nnoncomputable def AntipinGES.ket22 (a b : AntipinGES.Bit) : AntipinGES.TwoQubit :=\n  TensorProduct.tmul ℂ\n    (Pi.single a 1 : AntipinGES.Qubit)\n    (Pi.single b 1 : AntipinGES.Qubit)\n\nnoncomputable def AntipinGES.v35 (parameterValues : Fin 7 → ℝ) : Fin 7 → AntipinGES.Original :=\n  ![\n    (Real.sqrt (parameterValues 0) : ℂ) • AntipinGES.ket44 0 0 +\n      (Real.sqrt (1 - parameterValues 0) : ℂ) • AntipinGES.ket44 2 1,\n\n    (Real.sqrt (parameterValues 1) : ℂ) • AntipinGES.ket44 1 2 +\n      (Real.sqrt (1 - parameterValues 1) : ℂ) • AntipinGES.ket44 3 3,\n\n    (Real.sqrt (parameterValues 2) : ℂ) • AntipinGES.ket44 0 1 +\n      (Real.sqrt (1 - parameterValues 2) : ℂ) • AntipinGES.ket44 3 2,\n\n    (Real.sqrt (parameterValues 3) : ℂ) • AntipinGES.ket44 3 0 +\n      (Real.sqrt (1 - parameterValues 3) : ℂ) • AntipinGES.ket44 2 2,\n\n    (Real.sqrt (parameterValues 4) : ℂ) • AntipinGES.ket44 1 1 +\n      (Real.sqrt (1 - parameterValues 4) : ℂ) • AntipinGES.ket44 0 3,\n\n    (Real.sqrt (parameterValues 5) : ℂ) • AntipinGES.ket44 1 0 +\n      (Real.sqrt (1 - parameterValues 5) : ℂ) • AntipinGES.ket44 2 3,\n\n    (Real.sqrt (parameterValues 6) : ℂ) • AntipinGES.ket44 2 0 +\n      (Real.sqrt (1 - parameterValues 6) : ℂ) • AntipinGES.ket44 3 1\n  ]\n\nnoncomputable def AntipinGES.columns39 : Fin 4 → AntipinGES.TwoQubit :=\n  ![\n    (1 / 6 : ℂ) •\n      ((5 : ℂ) • AntipinGES.ket22 0 0 - AntipinGES.ket22 0 1 +\n        (3 : ℂ) • AntipinGES.ket22 1 0 - AntipinGES.ket22 1 1),\n\n    (1 / 6 : ℂ) •\n      (-AntipinGES.ket22 0 0 + (5 : ℂ) • AntipinGES.ket22 0 1 +\n        (3 : ℂ) • AntipinGES.ket22 1 0 - AntipinGES.ket22 1 1),\n\n    (1 / 2 : ℂ) •\n      (AntipinGES.ket22 0 0 + AntipinGES.ket22 0 1 -\n        AntipinGES.ket22 1 0 + AntipinGES.ket22 1 1),\n\n    (1 / 6 : ℂ) •\n      (-AntipinGES.ket22 0 0 - AntipinGES.ket22 0 1 +\n        (3 : ℂ) • AntipinGES.ket22 1 0 + (5 : ℂ) • AntipinGES.ket22 1 1)\n  ]\n\nnoncomputable def AntipinGES.columns40 : Fin 4 → AntipinGES.TwoQubit :=\n  ![\n    (1 / 3 : ℂ) •\n      (-AntipinGES.ket22 0 0 + (2 : ℂ) • AntipinGES.ket22 0 1 +\n        (2 : ℂ) • AntipinGES.ket22 1 1),\n\n    (1 / 3 : ℂ) •\n      ((2 : ℂ) • AntipinGES.ket22 0 0 - AntipinGES.ket22 0 1 +\n        (2 : ℂ) • AntipinGES.ket22 1 1),\n\n    AntipinGES.ket22 1 0,\n\n    (1 / 3 : ℂ) •\n      ((2 : ℂ) • AntipinGES.ket22 0 0 + (2 : ℂ) • AntipinGES.ket22 0 1 -\n        AntipinGES.ket22 1 1)\n  ]\n\nnoncomputable def AntipinGES.substitution39 : AntipinGES.Ququart →ₗ[ℂ] AntipinGES.TwoQubit :=\n  (Pi.basisFun ℂ (Fin 4)).constr ℂ AntipinGES.columns39\n\nnoncomputable def AntipinGES.substitution40 : AntipinGES.Ququart →ₗ[ℂ] AntipinGES.TwoQubit :=\n  (Pi.basisFun ℂ (Fin 4)).constr ℂ AntipinGES.columns40\n\nnoncomputable def AntipinGES.twoBasis :\n    Module.Basis (AntipinGES.Bit × AntipinGES.Bit) ℂ AntipinGES.TwoQubit :=\n  (Pi.basisFun ℂ AntipinGES.Bit).tensorProduct\n    (Pi.basisFun ℂ AntipinGES.Bit)\n\nnoncomputable def AntipinGES.inputCoordinates :\n    TensorProduct ℂ AntipinGES.Ququart AntipinGES.Ququart ≃ₗ[ℂ] AntipinGES.Original :=\n  ((Pi.basisFun ℂ (Fin 4)).tensorProduct\n    (Pi.basisFun ℂ (Fin 4))).equivFun\n\nnoncomputable def AntipinGES.outputCoordinates :\n    TensorProduct ℂ AntipinGES.TwoQubit AntipinGES.TwoQubit ≃ₗ[ℂ] AntipinGES.State :=\n  ((AntipinGES.twoBasis.tensorProduct AntipinGES.twoBasis).reindex\n    (Equiv.prodAssoc AntipinGES.Bit AntipinGES.Bit (AntipinGES.Bit × AntipinGES.Bit))).equivFun\n\nnoncomputable def AntipinGES.factorwise : AntipinGES.Original →ₗ[ℂ] AntipinGES.State :=\n  AntipinGES.outputCoordinates.toLinearMap.comp\n    ((TensorProduct.map AntipinGES.substitution39 AntipinGES.substitution40).comp\n      AntipinGES.inputCoordinates.symm.toLinearMap)\n\nnoncomputable def AntipinGES.transformed (parameterValues : Fin 7 → ℝ) (i : Fin 7) : AntipinGES.State :=\n  AntipinGES.factorwise (AntipinGES.v35 parameterValues i)\n\nnoncomputable def AntipinGES.S (parameterValues : Fin 7 → ℝ) : Submodule ℂ AntipinGES.State :=\n  Submodule.span ℂ (Set.range (AntipinGES.transformed parameterValues))\n\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ parameterValues : Fin 7 → ℝ,\n    (∀ i, 0 < parameterValues i ∧ parameterValues i < 1) →\n    AntipinGES.IsGES (AntipinGES.S parameterValues)\n",
+    "state": "preparing",
+    "target_digest": "a5591770125c2f3a6dabafa6ec683f8113329b9cda49103d8507ed9d76760175"
+  },
+  "target_id": "proposition"
+}
